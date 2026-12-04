@@ -221,9 +221,11 @@ static UIScrollView * _Nullable LCATFindPrimaryListScrollView(UIView *view, NSUI
     LCATThemePreset *p = [s activePreset];
     if (enable && s.applyGlobalBarTheming) {
         nav.navigationBar.tintColor = [s resolvedPrimaryColor];
-        UIUserInterfaceStyle desired = p.isDark ? UIUserInterfaceStyleDark : UIUserInterfaceStyleLight;
-        if (nav.overrideUserInterfaceStyle != desired) {
-            nav.overrideUserInterfaceStyle = desired;
+        // Follow-system fix: never pin the host's appearance to the theme preset.
+        // Keep the host navigation controller at Unspecified so host pages follow
+        // the system style (e.g. Dark Mode) instead of the preset's light/dark.
+        if (nav.overrideUserInterfaceStyle != UIUserInterfaceStyleUnspecified) {
+            nav.overrideUserInterfaceStyle = UIUserInterfaceStyleUnspecified;
         }
         // On iOS 26/27, preserve native Liquid Glass navigation bars & large titles completely!
         if (!LCATIsNativeLiquidGlassAvailable()) {
@@ -327,9 +329,11 @@ static UIScrollView * _Nullable LCATFindPrimaryListScrollView(UIView *view, NSUI
 
     if (enable) {
         vc.view.tintColor = [s resolvedPrimaryColor];
-        UIUserInterfaceStyle desired = p.isDark ? UIUserInterfaceStyleDark : UIUserInterfaceStyleLight;
-        if (vc.overrideUserInterfaceStyle != desired) {
-            vc.overrideUserInterfaceStyle = desired;
+        // Follow-system fix: never pin the host's appearance to the theme preset.
+        // Keep host pages at Unspecified so they follow the system style
+        // (e.g. Dark Mode) instead of the preset's light/dark.
+        if (vc.overrideUserInterfaceStyle != UIUserInterfaceStyleUnspecified) {
+            vc.overrideUserInterfaceStyle = UIUserInterfaceStyleUnspecified;
         }
 
         if (listScroll) {
